@@ -340,7 +340,7 @@ class VehicleReID:
         self.cfg.TEST.WEIGHT = test_path
 
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        logger.info(f"增强ReID系统使用设备: {self.device}")
+        logger.info(f"ReID系统使用设备: {self.device}")
         
         try:
             num_classes = 13164
@@ -400,9 +400,9 @@ class VehicleReID:
         }
         
         if use_reranking:
-            logger.info(f"启用增强重排序 (k1={k1}, k2={k2}, lambda={lambda_value})")
+            logger.info(f"启用重排序 (k1={k1}, k2={k2}, lambda={lambda_value})")
         
-        logger.info(f"增强车辆ReID系统初始化完成，基础阈值: {matching_threshold}")
+        logger.info(f"ReID系统初始化完成，基础阈值: {matching_threshold}")
     
     def _load_model_weights(self, weight_path):
         state_dict = torch.load(weight_path)

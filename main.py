@@ -409,7 +409,7 @@ class EnhancedVehicleIDManager:
         self.active_detection_stale_window = float(active_cfg['detection_stale_sec'])
         self.camera_active_window = float(active_cfg['camera_recent_sec'])
         
-        print("增强版车辆ID管理器已初始化，支持ID纠错和缓冲机制，使用统一的预测管理器")
+        print("车辆ID管理器已初始化，支持ID纠错和缓冲机制，使用统一的预测管理器")
     
     def update_vehicle_ids(self, camera_id: str, tracked_vehicles: List, 
                         time_point: float) -> Tuple[Dict[int, int], List[Tuple]]:
@@ -1096,7 +1096,7 @@ class EnhancedVehicleSystem:
         self.processing_times: Dict[str, List[float]] = defaultdict(list)
         self.processing_fps: Dict[str, float] = {}
         
-        print("增强版系统初始化完成! 支持丢失车辆预测和图像缓冲机制")
+        print("系统初始化完成! 支持丢失车辆预测和图像缓冲机制")
     
     def _initialize_components(self):
         print("初始化系统组件...")
@@ -1184,7 +1184,7 @@ class EnhancedVehicleSystem:
         if self.ws_push_manager:
             self.ws_push_manager.start()
 
-        print("增强版系统已启动 (含图像缓冲机制). 按ESC退出, '+'/'-'调整播放速度")
+        print("系统已启动 (含图像缓冲机制). 按ESC退出, '+'/'-'调整播放速度")
     
     def _start_threads(self):
         print("正在启动摄像头线程 (后台交错启动)...")
@@ -1656,7 +1656,7 @@ class EnhancedVehicleSystem:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="增强版车辆跟踪系统 - 支持丢失车辆预测和图像缓冲")
+    parser = argparse.ArgumentParser(description="车辆跟踪系统 - 支持丢失车辆预测和图像缓冲")
     parser.add_argument("--no-output", action="store_true", help="不保存输出视频")
     parser.add_argument("--speed", type=float, default=1.0, help="播放速度")
     parser.add_argument("--width", type=int, default=2000, help="窗口宽度")

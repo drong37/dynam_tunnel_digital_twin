@@ -1,13 +1,10 @@
-"""
-Enhanced lane_classifier.py - Improved lane detection for vehicles
-"""
 
 import cv2
 import numpy as np
 import config
 
 class LaneClassifier:
-    """Lane classifier - Enhanced version with more robust detection"""
+    """Lane classifier"""
     
     def __init__(self, camera_id):
         """
@@ -54,7 +51,7 @@ class LaneClassifier:
     
     def determine_lane(self, bbox):
         """
-        Enhanced: Use bottom center and area overlap to determine vehicle's lane
+        Use bottom center and area overlap to determine vehicle's lane
         Args:
             bbox: Vehicle bounding box [x1, y1, x2, y2]
         Returns:
